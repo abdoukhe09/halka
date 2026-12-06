@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+build/
+*.apk
+*.aab
+.env
+.env.*
+!.env.example
+api/.env
+api/.env.*
+!api/.env.example
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+deploy/media/livekit.yaml
+deploy/media/certs/

@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Halka",
+    "slug": "halka",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "halka",
+    "plugins": [
+      "expo-dev-client",
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      "./plugins/withAudioOnlyPermissions.js",
+      "@livekit/react-native-expo-plugin",
+      "@config-plugins/react-native-webrtc"
+    ],
+    "android": {
+      "package": "com.halka.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "blockedPermissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.halka.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "يحتاج التطبيق إلى الميكروفون للمشاركة في التلاوة الصوتية.",
+        "UIBackgroundModes": ["audio"]
+      }
+    }
+  }
+}
