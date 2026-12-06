@@ -91,7 +91,14 @@ Render's free web service.
 The mobile app is built separately with Expo Application Services (EAS). In
 `mobile`, log in with your Expo account, link the project with
 `npx eas-cli@latest build:configure`, and add `EXPO_PUBLIC_API_URL` to the EAS
-environment for the build profile. Use
+`preview` environment before the preview build (and the `production`
+environment before a production build). For example:
+
+```powershell
+npx eas-cli@latest env:set --name EXPO_PUBLIC_API_URL --value https://halka-9rso.onrender.com --environment preview --visibility plaintext
+```
+
+Use
 `npx eas-cli@latest build --platform android --profile preview` for an
 installable preview APK, or the `production` profile for a Play Store AAB.
 The Expo account must own or have access to the app's EAS project; no project
